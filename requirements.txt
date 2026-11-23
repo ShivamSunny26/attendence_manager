@@ -1,0 +1,10 @@
+# User Interface
+streamlit
+
+# Computer Vision & Machine learning
+opencv-python
+opencv-contrib-python
+
+# Data Handling
+pandas
+numpy

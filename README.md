@@ -1,120 +1,99 @@
-🎓 Smart ML Student Attendance System
+# Smart Student Attendance System
 
-A modern, fast, and lightweight Facial Recognition Attendance System built with Python.
+A Python-based attendance application that uses face detection and OpenCV's LBPH face recognizer, with a Streamlit interface for enrollment, attendance capture and report export.
 
-This project utilizes OpenCV's Local Binary Patterns Histograms (LBPH) Face Recognizer and a beautiful Streamlit web interface to seamlessly register students, detect faces in real-time, and log attendance directly into automated monthly CSV reports.
+## Features
 
-✨ Features
+- Register students and capture face samples through a webcam.
+- Train/update the LBPH face-recognition model.
+- Capture attendance from a live camera feed.
+- Prevent duplicate attendance entries for the same student on the same day.
+- Review attendance records and export monthly CSV reports.
 
-Streamlit Web Dashboard: A modern UI for teachers/admins to view daily and monthly attendance analytics.
+## Technology
 
-Live Face Enrollment: Register new students directly through the web app using your webcam. The AI model dynamically trains itself immediately after capturing snapshots.
+| Area | Technology |
+|---|---|
+| Language | Python |
+| User interface | Streamlit |
+| Computer vision | OpenCV, LBPH face recognizer |
+| Data processing | Pandas, NumPy |
+| Reporting | CSV |
 
-Smart Duplication Prevention: The backend safely logs attendance into a monthly CSV file and ensures a student isn't marked present multiple times on the same day.
+## Application flow
 
-One-Click Exports: Download formatted monthly CSV attendance sheets directly from the dashboard.
+```mermaid
+flowchart TD
+    A[Student enrollment] --> B[Capture face samples]
+    B --> C[Train LBPH recognizer]
+    C --> D[Live camera recognition]
+    D --> E{Recognized student?}
+    E -- Yes --> F[Check duplicate attendance]
+    F --> G[Write attendance record]
+    E -- No --> H[No attendance entry]
+    G --> I[Monthly report and CSV export]
+```
 
-🛠️ Tech Stack
+## Project structure
 
-Language: Python 3.9+
+```text
+.
+├── app.py                 # Streamlit application
+├── src/
+│   ├── csv_manager.py     # Attendance CSV operations
+│   ├── encode_faces.py    # Dataset processing and model training
+│   └── recognition.py    # Face matching workflow
+├── dataset/               # Locally captured training images
+├── models/                # Locally generated model artifacts
+└── db/exports/            # Generated attendance reports
+```
 
-Frontend UI: Streamlit (streamlit)
+Generated datasets, model weights and attendance records may contain personal information. Keep them out of public commits, restrict access to the machine storing them, obtain informed consent before collecting face data, and define a retention/deletion process appropriate to your use case. This project description does not imply that biometric data is encrypted or that the system is suitable for high-stakes attendance decisions.
 
-Computer Vision & ML: OpenCV (opencv-python, opencv-contrib-python)
+## Setup
 
-Data Management: Pandas (pandas), NumPy (numpy)
+Requirements: Python 3.9+ and a working webcam. OpenCV's face recognizer requires the contrib package.
 
-📂 Project Structure
+```bash
+git clone https://github.com/ShivamSunny26/attendence_manager.git
+cd attendence_manager
 
-Student-Attendance-System/
-│
-├── dataset/                        # Stores raw training images (auto-generated)
-│   └── STU001_Jane_Doe/            # Example: Folders format -> ID_Name
-│
-├── models/                         # Stores trained ML data
-│   ├── trainer.yml                 # The compiled LBPH model weights
-│   ├── labels.pickle               # Maps integer IDs back to student names
-│   └── haarcascade_...xml          # Downloaded OpenCV face detector
-│
-├── db/                             
-│   └── exports/                    # Monthly attendance sheets
-│       └── attendance_2026-06.csv  
-│
-├── src/                            # Core Logic Modules
-│   ├── __init__.py
-│   ├── csv_manager.py              # Handles reading/writing to CSVs safely
-│   ├── encode_faces.py             # Logic for dataset compilation & model training
-│   └── recognition.py              # Logic for live face matching
-│
-├── app.py                          # Main Streamlit Web Application
-├── requirements.txt                # Python dependencies
-└── README.md                       # Project documentation
+python -m venv .venv
+```
 
+Activate the environment:
 
-🚀 Installation & Setup
+```powershell
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
+```
 
-1. Clone or Download the Project
-Create a main folder for your project and place all the extracted files inside it.
+```bash
+# macOS / Linux
+source .venv/bin/activate
+```
 
-2. Create a Virtual Environment (Optional but Recommended)
+Install dependencies:
 
-python -m venv venv
-# Windows:
-venv\Scripts\activate
-# Mac/Linux:
-source venv/bin/activate
-
-
-3. Install Dependencies
-Install the zero-compiler stack using the requirements.txt file:
-
+```bash
 pip install -r requirements.txt
+```
 
+Run the application from the repository root:
 
-💻 How to Use
-
-1. Launch the Application
-Start the Streamlit local server from your terminal:
-
+```bash
 streamlit run app.py
+```
 
+Streamlit normally opens the application at http://localhost:8501.
 
-The web interface will open automatically in your browser at http://localhost:8501.
+## Operational notes
 
-2. Enroll a Student
+- Use consistent lighting and camera positioning during enrollment and recognition.
+- Recognition confidence is not proof of identity; review false matches and missed detections.
+- Test duplicate prevention and CSV export with a non-sensitive sample dataset before using real records.
+- Do not commit real student images, generated model files, credentials or attendance exports.
 
-Navigate to the ➕ Enroll New Student tab.
+## Author
 
-Enter a unique ID (e.g., STU001) and a Name.
-
-Ensure your face is clearly visible and click Start Capturing Snapshots.
-
-The system will capture 15 images and automatically train the AI model.
-
-3. Take Attendance
-
-Navigate to the 📷 Scan Live Attendance tab.
-
-Toggle the webcam on.
-
-Look at the camera. The system will detect your face, display your name and confidence score, and log your attendance.
-
-A green toast notification will confirm the log.
-
-4. View Reports
-
-Navigate to the 📊 Monthly Logs Dashboard.
-
-View real-time analytics, total scans today, and the raw history log.
-
-Click Download Attendance CSV Spreadsheet to export the data.
-
-⚠️ Troubleshooting
-
-Camera Not Opening: Ensure no other applications (Zoom, Teams, etc.) are actively using your webcam. If the issue persists, check your browser's camera permissions.
-
-Low Recognition Accuracy: LBPH models perform best when lighting conditions match the conditions during enrollment. Try re-enrolling the student under better, more uniform lighting.
-
-ModuleNotFoundError: Ensure you are running the streamlit run app.py command from the root directory (Student-Attendance-System/), not from inside the src/ folder.
-
-Designed for seamless classroom and office attendance management.
+**Shivam Kumar** · [GitHub](https://github.com/ShivamSunny26)
